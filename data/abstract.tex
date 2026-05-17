@@ -1,0 +1,25 @@
+% !TEX root = ../thuthesis-example.tex
+
+\begin{abstract}
+  低延迟语音合成要求系统在文本尚未全部处理完成时尽早输出可播放语音，并在后续片段中保持内容、音色和韵律连续。现有高质量流匹配语音合成模型通常面向非流式整句生成，能够使用完整目标文本和完整声学区间；若直接切分为短片段生成，容易出现文本进度错位、窗口边界不连续和多窗口误差累积等问题。针对上述问题，本文在 ZipVoice 条件流匹配语音合成框架基础上，研究固定窗口流式流匹配建模方法。
+
+  本文保留 ZipVoice 的文本编码器、基础流匹配声学解码器和声码器，将研究重点放在流式训练任务与推理控制上。训练阶段通过时间掩码构造“给定历史语音条件，生成当前窗口”的局部补全任务，使模型学习与流式推理一致的窗口级条件分布；推理阶段将目标语音拆分为固定 Mel 窗口，逐段进行流匹配采样，并使用提示语音和历史生成语音作为声学上下文。针对固定声学窗口与文本覆盖范围不一致的问题，本文引入词级进度估计机制，用于更新后续窗口的文本输入位置，从而缓解重复读和漏读问题。
+
+  此外，本文对基于 wav 和 Mel 的 VAE 隐空间建模进行了探索。实验和分析表明，直接使用隐空间表示会受到重建误差、时间同步误差和解码误差放大的影响，当前并不适合作为本文系统的主体方案。因此，本文将隐空间作为辅助探索，并讨论了粗声学生成结合 Mel 残差细化的后续方向。本文工作为条件流匹配语音合成模型向低延迟、逐段输出场景迁移提供了可实现的系统框架。
+
+  \thusetup{
+    keywords = {语音合成, 流匹配, 流式生成, ZipVoice, 文本进度估计},
+  }
+\end{abstract}
+
+\begin{abstract*}
+  Low-latency text-to-speech requires a system to emit playable speech before the whole utterance is fully generated, while preserving content accuracy, speaker consistency, and prosodic continuity across segments. Existing high-quality flow-matching TTS models are usually designed for offline utterance-level generation, where the complete target text and acoustic sequence are available. Directly splitting such models into short segments may lead to text progress mismatch, discontinuities at window boundaries, and accumulated errors during multi-window generation. This thesis studies fixed-window streaming flow matching based on the ZipVoice conditional flow-matching TTS framework.
+
+  The proposed system keeps the text encoder, the base flow-matching acoustic decoder, and the vocoder from ZipVoice, and focuses on streaming-oriented training and inference control. During training, a time-mask strategy is used to construct local completion tasks, where the model learns to generate the current acoustic window conditioned on previous speech. During inference, the target speech is generated window by window in the Mel-spectrogram space, with both the prompt speech and generated history used as acoustic context. To address the mismatch between fixed acoustic windows and variable text coverage, a word-level progress predictor is introduced to update the text position after each generated window and reduce repetition or omission.
+
+  This thesis also explores VAE-based latent representations derived from waveform or Mel features. The analysis shows that direct latent-space generation is affected by reconstruction errors, temporal synchronization errors, and error amplification in the decoder, and is therefore treated as an auxiliary exploration rather than the main method. A possible future direction is to combine coarse latent generation with Mel residual refinement. Overall, this work provides an implementable framework for adapting conditional flow-matching TTS models to low-latency streaming generation.
+
+  \thusetup{
+    keywords* = {text-to-speech, flow matching, streaming generation, ZipVoice, text progress prediction},
+  }
+\end{abstract*}
